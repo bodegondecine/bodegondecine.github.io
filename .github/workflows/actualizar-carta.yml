@@ -1,0 +1,54 @@
+name: Actualizar la carta
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: carta
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bajar películas de TMDB
+        if: github.event_name != 'push' || hashFiles('data/movies.json') == ''
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: python scripts/actualizar_carta.py
+
+      - name: Guardar la carta en el repositorio
+        if: github.event_name != 'push' || hashFiles('data/movies.json') == ''
+        run: |
+          git config user.name "bodegon-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/movies.json
+          if git diff --cached --quiet; then echo "Sin cambios"; else git commit -m "Carta actualizada $(date -u +%F)" && git push; fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
