@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodegón de Cine</title>
+<meta name="description" content="¿No sabés qué ver? La casa te sugiere películas y te dice dónde verlas en Argentina.">
+<meta name="theme-color" content="#6e1b1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--madera:#24150d;--madera2:#3a2416;--papel:#fbf3e2;--papel2:#f1e4c8;--tinta:#2b1d14;--bordo:#7a1f1f;--bordo2:#a32a2a;--mostaza:#d9a441;--pizarra:#1f2b25;--tiza:#f4f1e8;--verde:#2f6b3a;--gris:#7d6a5a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--tinta);background:var(--madera);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),linear-gradient(180deg,#2e1c11,#1c100a);min-height:100vh}
+.mantel{height:16px;background:repeating-conic-gradient(var(--bordo2) 0 25%,#f6efe3 0 50%) 0 0/16px 16px}
+header{background:var(--pizarra);color:var(--tiza);padding:14px 16px 10px;text-align:center;position:relative;border-bottom:6px solid var(--madera2)}
+header h1{font-family:'Caveat Brush',cursive;font-weight:400;font-size:2.4rem;margin:0;letter-spacing:.5px}
+header .sub{opacity:.8;font-size:.92rem}
+#instalar{position:absolute;right:10px;top:10px;background:var(--mostaza);border:0;border-radius:20px;padding:6px 12px;font-weight:800;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--madera2);position:sticky;top:0;z-index:5;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:var(--papel);border:2px solid rgba(251,243,226,.25);border-radius:22px;padding:8px 14px;font:700 .95rem Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--papel);color:var(--bordo);border-color:var(--papel)}
+main{max-width:1100px;margin:0 auto;padding:14px}
+section{display:none}
+section.on{display:block}
+.hoja{background:var(--papel);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hoja h2{font-family:'Caveat Brush',cursive;font-weight:400;color:var(--bordo);font-size:1.9rem;margin:0 0 6px}
+.preg{margin:14px 0 4px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--papel2);border:1.5px solid #d8c6a3;border-radius:18px;padding:6px 11px;font:600 .9rem Nunito,sans-serif;cursor:pointer;color:var(--tinta)}
+.chip.on{background:var(--bordo);border-color:var(--bordo);color:#fff}
+.chip.si{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip.no{background:#5a5048;border-color:#5a5048;color:#fff;text-decoration:line-through}
+.btn{background:var(--bordo);color:#fff;border:0;border-radius:24px;padding:11px 20px;font:800 1rem Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #4a1010}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:var(--mostaza);color:var(--tinta);box-shadow:0 3px 0 #8a6421}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.cuenta{font-weight:700;color:var(--gris)}
+input[type=search],input[type=text],select{font:600 1rem Nunito,sans-serif;padding:9px 12px;border-radius:10px;border:1.5px solid #d8c6a3;background:#fff;color:var(--tinta);max-width:100%}
+input[type=search]{width:100%}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}
+.aviso{background:#fff6d6;border-left:5px solid var(--mostaza);padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:600}
+.vacio{text-align:center;padding:26px 10px;font-family:'Caveat Brush',cursive;font-size:1.6rem;color:var(--papel)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--papel);border-radius:12px;overflow:hidden;display:flex;box-shadow:0 5px 14px rgba(0,0,0,.35);min-height:170px}
+.card .po{flex:0 0 105px;background:#3b2a1f;cursor:pointer}
+.card .po img{width:105px;height:100%;object-fit:cover;display:block}
+.nopo{display:flex;align-items:center;justify-content:center;height:100%;min-height:150px;font-size:2.4rem;color:var(--papel2)}
+.nopo.big{min-height:300px;font-size:4rem}
+.cb{padding:10px 11px;display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.cb h3{margin:0;font-size:1.04rem;line-height:1.2;cursor:pointer}
+.meta{font-size:.85rem;color:var(--gris);font-weight:600}
+.gs{display:flex;flex-wrap:wrap;gap:4px}
+.gs span{font-size:.72rem;background:var(--papel2);border-radius:10px;padding:2px 7px;font-weight:700}
+.pvs{display:flex;flex-wrap:wrap;gap:4px}
+.pv{font-size:.74rem;border-radius:6px;padding:2px 7px;font-weight:800;background:#e9dcc0;color:#5a4636}
+.pv.mine{background:var(--verde);color:#fff}
+.pv.alq{background:#e6e0f3;color:#4b3c78}
+.pv.no{background:#eee;color:#888}
+.extra{font-size:.8rem;font-weight:700;color:var(--bordo)}
+.acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.mini{background:var(--papel2);border:1.5px solid #d8c6a3;border-radius:16px;padding:3px 8px;font:700 .8rem Nunito,sans-serif;cursor:pointer;opacity:.55}
+.mini.on{opacity:1;background:#fff;border-color:var(--bordo)}
+.mini.wide{opacity:1}
+.mas{display:flex;justify-content:center;margin:16px 0}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#modal{position:fixed;inset:0;background:rgba(15,8,4,.78);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px}
+#modal[hidden]{display:none}
+.mcaja{background:var(--papel);border-radius:14px;max-width:860px;width:100%;position:relative;box-shadow:0 10px 30px #000;margin:auto 0}
+.cerrar{position:absolute;right:8px;top:8px;background:var(--bordo);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;z-index:2}
+.ficha{display:flex;flex-wrap:wrap}
+.fpo{flex:0 0 280px;max-width:100%}
+.fpo img{width:100%;display:block;border-radius:14px 0 0 14px}
+.finfo{flex:1 1 300px;padding:18px}
+.finfo h2{margin:0 36px 2px 0;font-family:'Caveat Brush',cursive;font-weight:400;font-size:2rem;color:var(--bordo);line-height:1.1}
+.orig{color:var(--gris);font-style:italic;margin-bottom:4px}
+.finfo p{margin:8px 0}
+.finfo h4{margin:14px 0 6px}
+.links{margin-top:12px;font-weight:700;line-height:1.9}
+.links a{color:var(--bordo)}
+.prop button{font-size:1.5rem;background:none;border:0;cursor:pointer;filter:grayscale(1);opacity:.4;padding:0 2px}
+.prop button.on{filter:none;opacity:1}
+.ruleta{font-family:'Caveat Brush',cursive;background:var(--pizarra);color:var(--tiza);border-radius:12px;padding:20px;text-align:center;font-size:1.8rem;min-height:84px;margin:14px 0;border:8px solid var(--madera2)}
+.comensal{border:1.5px dashed #d8c6a3;border-radius:12px;padding:10px;margin-top:10px}
+.comensal input{margin-bottom:8px}
+.tabs2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+footer{color:var(--papel2);text-align:center;font-size:.8rem;padding:18px 14px 30px;opacity:.85;line-height:1.6}
+footer a{color:var(--mostaza)}
+@media (max-width:600px){.fpo{flex-basis:100%}.fpo img{border-radius:14px 14px 0 0;max-height:420px;object-fit:cover}header h1{font-size:2rem}#instalar{position:static;margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="mantel"></div>
+<header>
+  <h1>🍷 Bodegón de Cine</h1>
+  <div class="sub">¿No sabés qué ver? La casa te sugiere.</div>
+  <button id="instalar" hidden>📲 Instalar</button>
+</header>
+<nav id="nav">
+  <button data-tab="sug" class="on">Sugerencia de la casa</button>
+  <button data-tab="carta">Ver la carta</button>
+  <button data-tab="coc">Lo que mande la cocina</button>
+  <button data-tab="mesa">Mesa compartida</button>
+  <button data-tab="lib">La libreta</button>
+</nav>
+<main>
+  <div id="cargando" class="vacio">Prendiendo el horno… 🔥</div>
+
+  <section id="t-sug">
+    <div class="hoja">
+      <h2>¿Qué se van a servir?</h2>
+      <div id="form"></div>
+      <div class="fila">
+        <button class="btn" id="pedir">Pedir sugerencia</button>
+        <label class="chk"><input type="checkbox" id="incvis"> Incluir las que ya vi</label>
+        <span class="cuenta" id="cuenta"></span>
+      </div>
+    </div>
+    <div id="res"></div>
+    <div class="hoja" id="simhoja">
+      <h2>Si te gustó este plato…</h2>
+      <input type="search" id="sq" placeholder="Escribí una película que te gustó (ej.: Billy Madison, Cars, Nueve reinas)">
+      <div class="sugs" id="sqr"></div>
+    </div>
+    <div id="simres"></div>
+  </section>
+
+  <section id="t-carta">
+    <div class="hoja">
+      <h2>Ver la carta</h2>
+      <input type="search" id="cq" placeholder="Buscar por título, director o actor">
+      <div class="fila">
+        <select id="cg"><option value="">Todos los géneros</option></select>
+        <select id="cp"><option value="">Todas las plataformas</option><option value="mias">Solo las mías</option></select>
+        <select id="co">
+          <option value="pop">Las más conocidas</option>
+          <option value="pun">Mejor puntuadas</option>
+          <option value="nue">Más nuevas</option>
+          <option value="vie">Más viejas</option>
+          <option value="tit">Por título</option>
+        </select>
+      </div>
+      <div class="fila"><span class="cuenta" id="ccuenta"></span></div>
+    </div>
+    <div id="cres" class="grilla"></div>
+    <div class="mas"><button class="btn sec" id="cmas" hidden>Ver más</button></div>
+  </section>
+
+  <section id="t-coc">
+    <div class="hoja">
+      <h2>Lo que mande la cocina</h2>
+      <p>¿No te decidís? Que elija el mozo.</p>
+      <div class="fila">
+        <select id="rg"><option value="">Cualquier género</option></select>
+        <select id="rp"></select>
+        <label class="chk"><input type="checkbox" id="rvis"> Incluir las que ya vi</label>
+      </div>
+      <div class="ruleta" id="rbox">🎲</div>
+      <div class="fila"><button class="btn" id="rgo">Que elija el mozo</button></div>
+    </div>
+    <div id="rres" class="grilla"></div>
+  </section>
+
+  <section id="t-mesa">
+    <div class="hoja">
+      <h2>Mesa compartida</h2>
+      <p>Cada comensal marca lo que quiere (un toque = ✓ <b>quiero</b>, dos toques = ✗ <b>ni loco</b>). La casa busca algo que le venga bien a todos.</p>
+      <div id="comensales"></div>
+      <div class="fila">
+        <button class="btn sec" id="madd">+ Comensal</button>
+        <button class="btn sec" id="mdel">− Comensal</button>
+        <select id="mp"></select>
+      </div>
+      <div class="fila"><button class="btn" id="mgo">Armar la mesa</button></div>
+    </div>
+    <div id="mres"></div>
+  </section>
+
+  <section id="t-lib">
+    <div class="hoja">
+      <h2>La libreta</h2>
+      <div class="tabs2" id="libtabs"></div>
+      <div id="libres" class="grilla"></div>
+    </div>
+    <div class="hoja">
+      <h2>Mis plataformas</h2>
+      <p>Marcá las que tienen en casa. Se usan en "Solo las mías".</p>
+      <div class="chips" id="misplats"></div>
+    </div>
+    <div class="hoja">
+      <h2>Copia de la libreta</h2>
+      <p>La libreta se guarda en este celular o compu. Para pasarla a otro, guardá una copia y recuperala allá.</p>
+      <div class="fila">
+        <button class="btn sec" id="bexp">Guardar copia</button>
+        <button class="btn sec" id="bimp">Recuperar copia</button>
+        <input type="file" id="fimp" accept="application/json" hidden>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" hidden><div class="mcaja"><button class="cerrar" id="mcerrar" aria-label="Cerrar">✕</button><div id="fbody"></div></div></div>
+
+<footer>
+  <div id="pie"></div>
+  Datos y afiches: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> ·
+  Plataformas: <a href="https://www.justwatch.com/ar" target="_blank" rel="noopener">JustWatch</a><br>
+  Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.<br>
+  Las plataformas cambian seguido: antes de sentarte, confirmá en JustWatch.
+</footer>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const IMG = 'https://image.tmdb.org/t/p/';
+
+const GEN = [['ac','Acción'],['co','Comedia'],['dr','Drama'],['te','Terror'],['cf','Ciencia ficción'],['av','Aventuras'],['su','Suspenso'],['an','Animación'],['hi','Historia'],['bi','Biográficas'],['be','Bélico'],['po','Policial'],['ro','Romance'],['we','Western'],['mu','Musical'],['fa','Fantasía'],['fm','Familiar']];
+const TON = [['tr','Tranquilo'],['em','Emocionante'],['gr','Gracioso'],['dm','Dramático'],['rm','Romántico'],['in','Inspirador'],['pp','Para pensar'],['os','Oscuro']];
+const ORI = [['ar','Argentina'],['la','Latinoamérica'],['us','EE. UU.'],['eu','Europa'],['as','Asia']];
+const GN = Object.fromEntries(GEN);
+const PMODOS = [['mias','Solo en mis plataformas'],['sus','Cualquier plataforma de suscripción'],['alq','También alquiler o compra'],['todas','Todas, estén o no']];
+
+let M = [], P = [], PC = {}, BYID = new Map();
+
+/* ---------- La libreta (se guarda en el navegador) ---------- */
+const LS = 'bodegon_v1';
+const VACIA = () => ({fav:{}, pend:{}, vis:{}, prop:{}, hist:[], plats:[]});
+let S = cargarS();
+function cargarS(){ try { return Object.assign(VACIA(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch(e){ return VACIA(); } }
+function guardarS(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- Ayudas ---------- */
+const dur = r => r ? `${Math.floor(r/60)} h ${String(r%60).padStart(2,'0')}` : '';
+const provs = m => (m.w || []).map(i => P[i]);
+const enMias = m => S.plats.length ? (m.w || []).some(i => S.plats.includes(P[i])) : (m.w || []).length > 0;
+function dispo(m, modo){
+  if (modo === 'mias') return enMias(m);
+  if (modo === 'sus') return (m.w || []).length > 0;
+  if (modo === 'alq') return (m.w || []).length > 0 || !!m.a;
+  return true;
+}
+const mezclar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const opcionesPM = sel => PMODOS.map(([v,t]) => `<option value="${v}" ${v===sel?'selected':''}>${t}</option>`).join('');
+
+function botones(m){
+  const b = (k, ic, t) => `<button class="mini ${S[k][m.i] ? 'on' : ''}" data-act="${k}" title="${t}">${ic} ${t}</button>`;
+  return b('fav','❤️','Lo de siempre') + b('pend','🕒','Para la próxima') + b('vis','✔️','Plato limpio') +
+    `<button class="mini wide" data-act="sim">Si te gustó este plato…</button>`;
+}
+function tarjeta(m, extra = ''){
+  const po = m.p ? `<img loading="lazy" src="${IMG}w185${m.p}" alt="">` : `<div class="nopo">🎬</div>`;
+  const pv = provs(m);
+  const pvh = pv.length ? pv.map(n => `<span class="pv ${S.plats.includes(n) ? 'mine' : ''}">${esc(n)}</span>`).join('')
+    : (m.a ? '<span class="pv alq">Alquiler / compra</span>' : '<span class="pv no">No está en plataformas de Argentina</span>');
+  return `<article class="card" data-id="${m.i}">
+    <div class="po" data-act="ficha">${po}</div>
+    <div class="cb">
+      <h3 data-act="ficha">${esc(m.t)}</h3>
+      <div class="meta">${m.y || ''}${m.r ? ' · ' + dur(m.r) : ''}${m.v ? ' · ⭐ ' + (m.v/10).toFixed(1) : ''}</div>
+      <div class="gs">${(m.g || []).map(g => `<span>${GN[g]}</span>`).join('')}</div>
+      <div class="pvs">${pvh}</div>
+      ${extra ? `<div class="extra">${extra}</div>` : ''}
+      <div class="acts">${botones(m)}</div>
+    </div></article>`;
+}
+const grilla = (lista, extraFn) => `<div class="grilla">${lista.map(m => tarjeta(m, extraFn ? extraFn(m) : '')).join('')}</div>`;
+
+/* ---------- Pestañas ---------- */
+function irA(tab){
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === 't-' + tab));
+  if (tab === 'lib') pintarLibreta();
+  if (tab === 'carta' && !$('#cres').innerHTML) buscarCarta();
+  scrollTo({top: 0});
+}
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && M.length) irA(b.dataset.tab); });
+
+/* ---------- Sugerencia de la casa ---------- */
+const Q = {t:'', g:[], n:'', e:'', f:'', o:[], q:'', pm:'sus'};
+const PREGS = [
+  ['t','¿Cuánto tiempo hay?', [['c','Media porción (hasta 1 h 40)'],['m','Porción normal (hasta 2 h 05)'],['l','Porción abundante (más de 2 h)']]],
+  ['g','¿Qué género? (si marcás varios, tienen que ser todos a la vez)', GEN, true],
+  ['n','¿Qué tono?', TON],
+  ['e','¿De qué época?', [['a','Clásicas (antes de 1980)'],['b','80 y 90'],['c','2000 a 2014'],['d','Recientes (2015 en adelante)']]],
+  ['f','¿Conocida o nueva?', [['con','Una conocida, de las seguras'],['joya','Una joyita poco conocida']]],
+  ['o','¿De dónde?', ORI, true],
+  ['q','¿Con quién la ves?', [['sol','Solo'],['par','En pareja'],['fam','En familia con chicos'],['ami','Con amigos']]],
+  ['pm','¿Dónde la buscamos?', PMODOS.map(x => [x[0], x[1]])]
+];
+function pintarForm(){
+  $('#form').innerHTML = PREGS.map(([k, txt, ops, multi]) => `<div class="preg">${txt}</div><div class="chips">` +
+    ops.map(([v, t]) => { const on = multi ? Q[k].includes(v) : Q[k] === v;
+      return `<button class="chip ${on ? 'on' : ''}" data-q="${k}" data-v="${v}" data-m="${multi ? 1 : ''}">${t}</button>`; }).join('') +
+    `</div>`).join('') + `<div class="preg">Mis plataformas</div><div class="chips" id="platsform"></div>`;
+  pintarPlats('#platsform');
+  contar();
+}
+$('#form').addEventListener('click', e => {
+  const c = e.target.closest('[data-q]'); if (!c) return;
+  const k = c.dataset.q, v = c.dataset.v;
+  if (c.dataset.m) Q[k] = Q[k].includes(v) ? Q[k].filter(x => x !== v) : [...Q[k], v];
+  else if (k === 'pm') Q[k] = v;
+  else Q[k] = Q[k] === v ? '' : v;
+  pintarForm();
+});
+function pasa(m, q, ignorarPlat){
+  if (q.g.length && !q.g.every(g => m.g.includes(g))) return false;
+  if (q.t === 'c' && !(m.r && m.r <= 100)) return false;
+  if (q.t === 'm' && !(m.r && m.r <= 125)) return false;
+  if (q.t === 'l' && !(m.r > 125)) return false;
+  if (q.e){ const y = m.y || 0;
+    if (q.e === 'a' && y >= 1980) return false;
+    if (q.e === 'b' && (y < 1980 || y > 1999)) return false;
+    if (q.e === 'c' && (y < 2000 || y > 2014)) return false;
+    if (q.e === 'd' && y < 2015) return false; }
+  if (q.f === 'con' && m.k < 3000) return false;
+  if (q.f === 'joya' && !(m.k < 2000 && m.v >= 68)) return false;
+  if (q.o.length && !q.o.some(o => (m.f || []).includes(o))) return false;
+  if (q.q === 'fam' && (!(m.g.includes('fm') || m.g.includes('an')) || m.g.includes('te'))) return false;
+  if (!$('#incvis').checked && S.vis[m.i]) return false;
+  if (!ignorarPlat && !dispo(m, q.pm)) return false;
+  return true;
+}
+function puntaje(m, q){
+  let s = (m.v || 50) + Math.log10((m.k || 1) + 1) * 6;
+  if (q.n) s += (m.n || []).includes(q.n) ? 25 : -12;
+  const B = {par:['ro','dr'], ami:['co','ac','te','av'], fam:['fm','an','av']}[q.q];
+  if (B && B.some(g => m.g.includes(g))) s += 8;
+  if (S.plats.length && enMias(m)) s += 6;
+  return s + Math.random() * 14;
+}
+function contar(){
+  if (!M.length) return;
+  const n = M.filter(m => pasa(m, Q)).length;
+  $('#cuenta').textContent = n === 1 ? '1 plato cumple' : `${n} platos cumplen`;
+}
+$('#incvis').addEventListener('change', contar);
+
+let RES = [], RPOS = 0;
+function pedir(){
+  const ok = M.filter(m => pasa(m, Q)).map(m => [puntaje(m, Q), m]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  let otras = [];
+  if (ok.length < 6 && Q.pm !== 'todas')
+    otras = M.filter(m => pasa(m, Q, true) && !dispo(m, Q.pm)).map(m => [puntaje(m, Q), m]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 12 - ok.length);
+  RES = ok.map(m => [m, '']).concat(otras.map(m => [m, '⚠️ Mismo género, pero en otra plataforma']));
+  RPOS = 0;
+  mostrarRes();
+}
+function mostrarRes(){
+  if (!RES.length){ $('#res').innerHTML = `<div class="vacio">Se nos terminó, pruebe otra cosa 🍽️</div>`; return; }
+  if (RPOS >= RES.length){ RPOS = 0; }
+  const tanda = RES.slice(RPOS, RPOS + 6); RPOS += 6;
+  const aviso = RES.some(x => x[1]) ? `<div class="aviso">En tus plataformas no alcanzaba: completamos con películas del mismo género que están en otras.</div>` : '';
+  $('#res').innerHTML = aviso + `<div class="grilla">${tanda.map(([m, x]) => tarjeta(m, x)).join('')}</div>` +
+    `<div class="mas"><button class="btn sec" id="otra">¡Mozo, otra!</button></div>`;
+  $('#res').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+$('#pedir').addEventListener('click', pedir);
+$('#res').addEventListener('click', e => { if (e.target.id === 'otra') mostrarRes(); });
+
+/* ---------- Si te gustó este plato… ---------- */
+function buscarTitulo(txt, n = 8){
+  const t = norm(txt).trim(); if (t.length < 2) return [];
+  const empieza = [], contiene = [];
+  for (const m of M){ const a = m._t;
+    if (a.startsWith(t)) empieza.push(m); else if (a.includes(t)) contiene.push(m);
+    if (empieza.length >= n) break; }
+  return empieza.concat(contiene).slice(0, n);
+}
+$('#sq').addEventListener('input', () => {
+  $('#sqr').innerHTML = buscarTitulo($('#sq').value).map(m => `<button class="chip" data-simid="${m.i}">${esc(m.t)} (${m.y})</button>`).join('');
+});
+$('#sqr').addEventListener('click', e => { const b = e.target.closest('[data-simid]'); if (b) parecidas(+b.dataset.simid); });
+function parecido(a, b){
+  if (a === b) return -1;
+  let c = 0; for (const g of a.g) if (b.g.includes(g)) c++;
+  if (!c) return -1;
+  let s = c * 3 - (a.g.length + b.g.length - 2 * c) * 1.2;
+  if (a.x && b.x){ let k = 0; for (const x of a.x) if (b.x.includes(x)) k++; s += k * 2.5; }
+  if (a.d && a.d === b.d) s += 5;
+  if (a.c && b.c) for (const n of a.c) if (b.c.includes(n)) s += 1.5;
+  if (a.y && b.y) s += Math.max(0, 1.5 - Math.abs(a.y - b.y) / 10);
+  if ((a.f || []).some(f => (b.f || []).includes(f))) s += 0.8;
+  if (a.g.includes('an') !== b.g.includes('an')) s -= 3;
+  return s + (b.v || 50) / 40 + Math.log10((b.k || 1) + 1) * 0.4;
+}
+function parecidas(id){
+  const a = BYID.get(id); if (!a) return;
+  cerrarFicha(); irA('sug');
+  $('#sq').value = a.t; $('#sqr').innerHTML = '';
+  const todas = M.map(b => [parecido(a, b), b]).filter(x => x[0] > 0).sort((x, y) => y[0] - x[0]).map(x => x[1]).filter(b => $('#incvis').checked || !S.vis[b.i]);
+  let lista = todas.filter(b => dispo(b, Q.pm)).slice(0, 12);
+  const avisar = lista.length < 6;
+  if (avisar) lista = lista.concat(todas.filter(b => !dispo(b, Q.pm)).slice(0, 12 - lista.length));
+  $('#simres').innerHTML = `<div class="aviso">Porque te gustó <b>${esc(a.t)}</b> (${a.y}):</div>` +
+    (avisar ? `<div class="aviso">En tus plataformas había pocas: sumamos de otras.</div>` : '') +
+    (lista.length ? grilla(lista, b => dispo(b, Q.pm) ? '' : '⚠️ En otra plataforma') : `<div class="vacio">Se nos terminó, pruebe otra cosa 🍽️</div>`);
+  $('#simres').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+/* ---------- Ver la carta ---------- */
+let CLISTA = [], CPOS = 0;
+function buscarCarta(){
+  const t = norm($('#cq').value).trim(), g = $('#cg').value, p = $('#cp').value, o = $('#co').value;
+  let l = M.filter(m => (!t || m._s.includes(t)) && (!g || m.g.includes(g)) &&
+    (!p || (p === 'mias' ? enMias(m) : provs(m).includes(p))));
+  const ord = {pop: (a, b) => b.k - a.k, pun: (a, b) => (b.v - a.v) || (b.k - a.k), nue: (a, b) => b.y - a.y, vie: (a, b) => a.y - b.y,
+    tit: (a, b) => a.t.localeCompare(b.t, 'es')}[o];
+  CLISTA = l.slice().sort(ord); CPOS = 0;
+  $('#ccuenta').textContent = `${CLISTA.length} películas`;
+  $('#cres').innerHTML = ''; masCarta();
+}
+function masCarta(){
+  $('#cres').insertAdjacentHTML('beforeend', CLISTA.slice(CPOS, CPOS + 60).map(m => tarjeta(m)).join(''));
+  CPOS += 60; $('#cmas').hidden = CPOS >= CLISTA.length;
+}
+let ctimer;
+$('#cq').addEventListener('input', () => { clearTimeout(ctimer); ctimer = setTimeout(buscarCarta, 250); });
+['#cg', '#cp', '#co'].forEach(s => $(s).addEventListener('change', buscarCarta));
+$('#cmas').addEventListener('click', masCarta);
+
+/* ---------- Lo que mande la cocina ---------- */
+$('#rgo').addEventListener('click', () => {
+  const g = $('#rg').value, pm = $('#rp').value, vis = $('#rvis').checked;
+  const pool = M.filter(m => (!g || m.g.includes(g)) && dispo(m, pm) && (vis || !S.vis[m.i]) && m.v >= 60);
+  if (!pool.length){ $('#rbox').textContent = 'Se nos terminó, pruebe otra cosa'; $('#rres').innerHTML = ''; return; }
+  const elegida = pool[Math.floor(Math.random() * pool.length)];
+  $('#rres').innerHTML = ''; let n = 0;
+  const iv = setInterval(() => {
+    $('#rbox').textContent = pool[Math.floor(Math.random() * pool.length)].t;
+    if (++n > 16){ clearInterval(iv); $('#rbox').textContent = '¡Sale ' + elegida.t + '!'; $('#rres').innerHTML = tarjeta(elegida); }
+  }, 80);
+});
+
+/* ---------- Mesa compartida ---------- */
+let MESA = [{nom:'', st:{}}, {nom:'', st:{}}];
+function pintarMesa(){
+  $('#comensales').innerHTML = MESA.map((c, i) => `<div class="comensal" data-c="${i}">
+    <input type="text" placeholder="Comensal ${i + 1}" value="${esc(c.nom)}" data-nom="${i}">
+    <div class="chips">${GEN.map(([v, t]) => `<button class="chip ${c.st[v] || ''}" data-cg="${v}">${c.st[v] === 'si' ? '✓ ' : c.st[v] === 'no' ? '✗ ' : ''}${t}</button>`).join('')}</div></div>`).join('');
+}
+$('#comensales').addEventListener('click', e => {
+  const b = e.target.closest('[data-cg]'); if (!b) return;
+  const c = MESA[+b.closest('[data-c]').dataset.c], v = b.dataset.cg;
+  c.st[v] = !c.st[v] ? 'si' : c.st[v] === 'si' ? 'no' : '';
+  if (!c.st[v]) delete c.st[v];
+  pintarMesa();
+});
+$('#comensales').addEventListener('input', e => { if (e.target.dataset.nom) MESA[+e.target.dataset.nom].nom = e.target.value; });
+$('#madd').addEventListener('click', () => { if (MESA.length < 8){ MESA.push({nom:'', st:{}}); pintarMesa(); } });
+$('#mdel').addEventListener('click', () => { if (MESA.length > 2){ MESA.pop(); pintarMesa(); } });
+$('#mgo').addEventListener('click', () => {
+  const pm = $('#mp').value;
+  const nombre = (c, i) => c.nom.trim() || `Comensal ${i + 1}`;
+  const vetos = new Set(MESA.flatMap(c => Object.keys(c.st).filter(k => c.st[k] === 'no')));
+  const l = M.filter(m => dispo(m, pm) && !S.vis[m.i] && !m.g.some(g => vetos.has(g))).map(m => {
+    const contentos = MESA.map((c, i) => Object.keys(c.st).some(k => c.st[k] === 'si' && m.g.includes(k)) ? nombre(c, i) : null).filter(Boolean);
+    return [contentos.length * 30 + (m.v || 50) + Math.log10((m.k || 1) + 1) * 5 + Math.random() * 10, m, contentos];
+  }).sort((a, b) => b[0] - a[0]).slice(0, 12);
+  const extra = new Map(l.map(x => [x[1].i, x[2]]));
+  $('#mres').innerHTML = l.length ? grilla(l.map(x => x[1]), m => extra.get(m.i).length ? '🙌 Contentos: ' + extra.get(m.i).map(esc).join(', ') : '')
+    : `<div class="vacio">Se nos terminó, pruebe otra cosa 🍽️</div>`;
+  $('#mres').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+
+/* ---------- La libreta ---------- */
+const LIBS = [['fav','❤️ Lo de siempre'],['pend','🕒 Para la próxima'],['vis','✔️ Platos limpios'],['prop','🪙 La propina'],['hist','📜 Historial']];
+let LTAB = 'fav';
+function pintarLibreta(){
+  $('#libtabs').innerHTML = LIBS.map(([k, t]) => {
+    const n = k === 'hist' ? S.hist.length : Object.keys(S[k]).length;
+    return `<button class="chip ${k === LTAB ? 'on' : ''}" data-lt="${k}">${t} (${n})</button>`; }).join('');
+  let ids;
+  if (LTAB === 'hist') ids = S.hist;
+  else if (LTAB === 'prop') ids = Object.keys(S.prop).sort((a, b) => S.prop[b] - S.prop[a]).map(Number);
+  else ids = Object.keys(S[LTAB]).sort((a, b) => S[LTAB][b] - S[LTAB][a]).map(Number);
+  const l = ids.map(i => BYID.get(i)).filter(Boolean);
+  $('#libres').innerHTML = l.length ? l.map(m => tarjeta(m, LTAB === 'prop' ? '🪙'.repeat(S.prop[m.i]) : '')).join('')
+    : `<p>Todavía no hay nada anotado acá.</p>`;
+  pintarPlats('#misplats');
+}
+$('#libtabs').addEventListener('click', e => { const b = e.target.closest('[data-lt]'); if (b){ LTAB = b.dataset.lt; pintarLibreta(); } });
+
+function pintarPlats(sel){
+  const el = $(sel); if (!el) return;
+  const lista = P.filter(n => PC[n] >= 15 || S.plats.includes(n));
+  el.innerHTML = lista.map(n => `<button class="chip ${S.plats.includes(n) ? 'on' : ''}" data-plat="${esc(n)}">${esc(n)}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-plat]'); if (!b) return;
+  const n = b.dataset.plat;
+  S.plats = S.plats.includes(n) ? S.plats.filter(x => x !== n) : [...S.plats, n];
+  guardarS();
+  pintarPlats('#platsform'); pintarPlats('#misplats'); contar();
+});
+
+$('#bexp').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type: 'application/json'}));
+  a.download = 'libreta-bodegon.json'; a.click();
+});
+$('#bimp').addEventListener('click', () => $('#fimp').click());
+$('#fimp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()), V = VACIA();
+    for (const k of ['fav','pend','vis','prop']) S[k] = Object.assign({}, S[k], d[k] || {});
+    S.hist = [...new Set([...(d.hist || []), ...S.hist])].slice(0, 60);
+    S.plats = [...new Set([...S.plats, ...(d.plats || [])])];
+    guardarS(); pintarLibreta(); alert('¡Libreta recuperada!');
+  } catch(err){ alert('Ese archivo no parece una copia de la libreta.'); }
+  e.target.value = '';
+});
+
+/* ---------- Ficha ---------- */
+function monedas(m){
+  const n = S.prop[m.i] || 0;
+  return [1,2,3,4,5].map(k => `<button class="${k <= n ? 'on' : ''}" data-act="prop" data-n="${k}" title="${k} de 5">🪙</button>`).join('');
+}
+function abrirFicha(id){
+  const m = BYID.get(id); if (!m) return;
+  S.hist = [id, ...S.hist.filter(x => x !== id)].slice(0, 60); guardarS();
+  const pv = provs(m), q = encodeURIComponent(m.t);
+  $('#fbody').innerHTML = `<div class="ficha" data-id="${m.i}">
+    <div class="fpo">${m.p ? `<img src="${IMG}w500${m.p}" alt="">` : '<div class="nopo big">🎬</div>'}</div>
+    <div class="finfo">
+      <h2>${esc(m.t)}</h2>${m.o ? `<div class="orig">${esc(m.o)}</div>` : ''}
+      <div class="meta">${m.y || ''}${m.r ? ' · ' + dur(m.r) : ''}${m.v ? ' · ⭐ ' + (m.v/10).toFixed(1) + ' (' + m.k.toLocaleString('es-AR') + ' votos)' : ''}</div>
+      <div class="gs" style="margin-top:6px">${m.g.map(g => `<span>${GN[g]}</span>`).join('')}</div>
+      ${m.d ? `<p><b>Dirección:</b> ${esc(m.d)}</p>` : ''}
+      ${(m.c || []).length ? `<p><b>Reparto:</b> ${m.c.map(esc).join(', ')}</p>` : ''}
+      <p>${esc(m.s || 'Todavía no tiene sinopsis en castellano.')}</p>
+      <h4>¿Dónde la sirven? (Argentina)</h4>
+      <div class="pvs">${pv.length ? pv.map(n => `<span class="pv ${S.plats.includes(n) ? 'mine' : ''}">${esc(n)}</span>`).join('') : '<span class="pv no">No está por suscripción</span>'}
+      ${m.a ? '<span class="pv alq">También para alquilar o comprar</span>' : ''}</div>
+      <div class="links">
+        <a href="https://www.justwatch.com/ar/buscar?q=${q}" target="_blank" rel="noopener">Ver disponibilidad actual en JustWatch</a><br>
+        ${m.m ? `<a href="https://www.imdb.com/title/${m.m}/" target="_blank" rel="noopener">IMDb</a> · ` : ''}
+        <a href="https://letterboxd.com/tmdb/${m.i}/" target="_blank" rel="noopener">Letterboxd</a> ·
+        <a href="https://www.themoviedb.org/movie/${m.i}" target="_blank" rel="noopener">TMDB</a>
+      </div>
+      <h4>La propina</h4><div class="prop">${monedas(m)}</div>
+      <div class="acts" style="margin-top:12px">${botones(m)}</div>
+    </div></div>`;
+  $('#modal').hidden = false;
+}
+function cerrarFicha(){ $('#modal').hidden = true; }
+$('#mcerrar').addEventListener('click', cerrarFicha);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarFicha(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFicha(); });
+
+/* ---------- Botones de las tarjetas ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const cont = a.closest('[data-id]'); if (!cont) return;
+  const id = +cont.dataset.id, m = BYID.get(id), act = a.dataset.act;
+  if (act === 'ficha') return abrirFicha(id);
+  if (act === 'sim') return parecidas(id);
+  if (act === 'prop'){
+    const n = +a.dataset.n;
+    if (S.prop[id] === n) delete S.prop[id]; else S.prop[id] = n;
+    guardarS(); a.parentElement.innerHTML = monedas(m); return;
+  }
+  if (S[act][id]) delete S[act][id]; else { S[act][id] = Date.now(); if (act === 'vis') delete S.pend[id]; }
+  guardarS();
+  document.querySelectorAll(`[data-id="${id}"] .acts`).forEach(x => x.innerHTML = botones(m));
+  if ($('#t-lib').classList.contains('on') && !cont.closest('#modal')) pintarLibreta();
+});
+
+/* ---------- Arranque ---------- */
+async function arrancar(){
+  try {
+    const r = await fetch('data/movies.json');
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    P = d.plataformas || [];
+    M = d.peliculas || [];
+    for (const m of M){
+      m.g = m.g || []; m.n = m.n || [];
+      m._t = norm(m.t + ' ' + (m.o || ''));
+      m._s = norm([m.t, m.o, m.d, (m.c || []).join(' ')].join(' '));
+      BYID.set(m.i, m);
+      for (const n of provs(m)) PC[n] = (PC[n] || 0) + 1;
+    }
+    const f = (d.actualizado || '').split('-').reverse().join('/');
+    $('#pie').innerHTML = `Carta actualizada el ${f} · ${M.length.toLocaleString('es-AR')} películas<br>`;
+  } catch(err){
+    $('#cargando').innerHTML = 'Todavía no hay carta 🍽️<br><small style="font-family:Nunito;font-size:1rem">Si recién subieron la página, en GitHub vayan a <b>Actions → Actualizar la carta → Run workflow</b> y esperen unos minutos.</small>';
+    return;
+  }
+  $('#cargando').remove();
+  const opG = GEN.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  $('#cg').insertAdjacentHTML('beforeend', opG);
+  $('#rg').insertAdjacentHTML('beforeend', opG);
+  $('#cp').insertAdjacentHTML('beforeend', P.map(n => `<option>${esc(n)}</option>`).join(''));
+  $('#rp').innerHTML = opcionesPM('mias');
+  $('#mp').innerHTML = opcionesPM('mias');
+  if (S.plats.length) Q.pm = 'mias';
+  pintarForm(); pintarMesa();
+  irA('sug');
+}
+arrancar();
+
+/* ---------- App instalable ---------- */
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+let instalador;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalador = e; $('#instalar').hidden = false; });
+$('#instalar').addEventListener('click', async () => { if (!instalador) return; instalador.prompt(); await instalador.userChoice; instalador = null; $('#instalar').hidden = true; });
+</script>
+</body>
+</html>
